@@ -1,0 +1,33 @@
+{
+  "name": "mcp-techtalk-demo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Support knowledge base MCP server and agent for the MCP for Agents sessions",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "server": "node --env-file=demo.env --import tsx src/server.ts",
+    "inspect": "mcp-inspector -e KB_TENANT=acme tsx src/server.ts",
+    "test:server": "tsx src/test-server.ts",
+    "break": "tsx src/break.ts",
+    "agent": "tsx src/agent.ts",
+    "agent:offline": "tsx src/agent.ts --offline",
+    "typecheck": "tsc --noEmit",
+    "reset": "node -e \"require('fs').rmSync('data/tickets.json',{force:true})\"",
+    "everything": "mcp-inspector --cli mcp-server-everything --method"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@openai/agents": "^0.23.2",
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/inspector": "^2.19.0",
+    "@modelcontextprotocol/server-everything": "^2.4.1",
+    "@types/node": "^22.0.0",
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.3"
+  }
+}
